@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ApexWG-Free</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tweetnacl/1.0.3/nacl-fast.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;font-family:Vazirmatn,Tahoma,sans-serif;color:#fff;background:#0d1330;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+/* تصویر پشت همه‌چیز که از پایین کم‌کم محو می‌شود */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("background.png") center top/cover,linear-gradient(160deg,#3b4bd8,#12b5cf);
+-webkit-mask-image:linear-gradient(#000 45%,transparent 96%);mask-image:linear-gradient(#000 45%,transparent 96%)}
+main{width:100%;max-width:420px;text-align:center}
+h1{font:700 2.6rem "Chakra Petch",sans-serif;direction:ltr;text-shadow:0 2px 18px #0009;margin-bottom:18px}
+.glass{background:linear-gradient(135deg,#ffffff30,#ffffff0d);border:1px solid #ffffff55;backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 #fff6,0 8px 30px #0005;border-radius:18px}
+.panel{padding:18px;border-radius:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;direction:ltr;margin-bottom:14px}
+button,a.btn{color:#fff;font:700 1rem Vazirmatn,Tahoma;padding:14px;cursor:pointer;width:100%;text-decoration:none;display:block;text-shadow:0 1px 6px #0008}
+.row button{font-family:"Chakra Petch",sans-serif;font-size:1.3rem}
+.row button[aria-pressed=true]{background:#22d3ee55;border-color:#8ff3ff;box-shadow:0 0 22px #22d3ee88}
+button:disabled{opacity:.6}:focus-visible{outline:2px solid #8ff3ff}
+input{width:100%;margin:8px 0 14px;padding:10px;direction:ltr;text-align:center;color:#fff;background:#0003;border:1px solid #fff4;border-radius:12px}
+summary{cursor:pointer;font-size:.85rem;margin-bottom:8px}
+pre{direction:ltr;text-align:left;font-size:.8rem;white-space:pre-wrap;padding:12px;margin-top:14px;background:#0005;border-radius:14px}
+small{display:block;margin-top:12px;opacity:.85;line-height:1.8}
+#dl{margin-top:12px}[hidden]{display:none!important}
+/* ظاهر رسمی و گیمینگ */
+header{display:flex;align-items:center;justify-content:center;gap:10px;direction:ltr;margin-bottom:16px}
+header h1{margin:0;font-size:2rem;letter-spacing:1px}
+header svg{width:36px;height:36px;fill:none;stroke:#8ff3ff;stroke-width:2;filter:drop-shadow(0 0 6px #22d3ee)}
+.panel{border-top:2px solid #8ff3ff;border-radius:20px}
+.glass{border-radius:12px}.panel.glass{border-radius:20px}
+label{display:block;text-align:right;font-weight:700;font-size:.9rem}
+output{float:left;color:#8ff3ff}
+input[type=range]{padding:0;background:none;border:0;accent-color:#22d3ee}
+select{width:100%;margin:8px 0 14px;padding:10px;color:#fff;background:#0006;border:1px solid #fff4;border-radius:12px;font:inherit;direction:ltr}
+option{color:#000}
+.bar{height:8px;margin-top:14px;background:#0005;border-radius:9px;overflow:hidden;direction:ltr}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5a7bff,#22d3ee,#8ff3ff);box-shadow:0 0 12px #22d3ee;transition:width .4s}
+#qr{width:max-content;margin:14px auto 0;padding:12px;background:#fff;border-radius:14px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.actions #dl{margin:0;grid-column:1/-1}
+#go{background:linear-gradient(120deg,#5a7bff88,#22d3ee66);font-size:1.1rem}
+button:not(:disabled):active,a.btn:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M13 7l-4 6h3l-1 4 4-6h-3z"/></svg><h1>ApexWG-Free</h1></header>
+<div class="glass panel">
+<div class="row">
+<button class="glass" data-r="LHR" aria-pressed="true">🇬🇧 LHR</button>
+<button class="glass" data-r="FRA" aria-pressed="false">🇩🇪 FRA</button>
+</div>
+<label>حجم <output id="go_gb">50 GB</output><input type="range" id="gb" min="10" max="500" step="10" value="50"></label>
+<label>زمان <output id="go_days">30 روز</output><input type="range" id="days" min="1" max="90" value="30"></label>
+<details><summary>تنظیمات پیشرفته</summary>
+<label>DNS<select id="dns"><option value="1.1.1.1, 1.0.0.1">Cloudflare 1.1.1.1</option><option value="8.8.8.8, 8.8.4.4">Google 8.8.8.8</option><option value="9.9.9.9">Quad9</option></select></label>
+<label>MTU<select id="mtu"><option>1280</option><option>1320</option><option>1420</option></select></label>
+<label>Endpoint (نتیجه‌ی اسکنر)</label><input id="ep" placeholder="ip:port"></details>
+<button class="glass" id="go">ساخت کانفیگ وایرگارد</button>
+<div class="bar" id="bar" hidden><i></i></div>
+<pre id="log" hidden></pre>
+<div id="result" hidden>
+<div id="qr"></div>
+<div class="actions">
+<a class="glass btn" id="dl">دانلود فایل .conf</a>
+<button class="glass" id="copy">کپی کانفیگ</button>
+<button class="glass" id="show">نمایش متن</button>
+</div>
+<pre id="txt" hidden></pre>
+</div>
+<small>حجم، زمان و نام ریجن فقط برچسب‌اند و محدودیتی اعمال نمی‌کنند.</small>
+</div>
+</main>
+<script>
+const WORKER="https://YOUR-WORKER.workers.dev"; // آدرس Worker خودت
+const $=id=>document.getElementById(id);
+const b64=a=>btoa(String.fromCharCode(...a));
+let region="LHR";
+$("gb").oninput=e=>$("go_gb").value=e.target.value+" GB";
+$("days").oninput=e=>$("go_days").value=e.target.value+" روز";
+document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+  region=b.dataset.r;$("result").hidden=true;
+  document.querySelectorAll("[data-r]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+});
+let step=0,conf="";
+const say=t=>{$("log").textContent+="> "+t+"\n";$("bar").firstElementChild.style.width=(++step*33.4)+"%";return new Promise(r=>setTimeout(r,350))};
+$("go").onclick=async()=>{
+  const r=region;step=0;$("bar").hidden=false;$("bar").firstElementChild.style.width="0";
+  $("go").disabled=true;$("result").hidden=true;$("log").hidden=false;$("log").textContent="";
+  try{
+    await say("generating keys...");
+    const k=nacl.box.keyPair();
+    await say("registering...");
+    const res=await fetch(WORKER,{method:"POST",body:JSON.stringify({key:b64(k.publicKey)})});
+    if(!res.ok)throw new Error("error "+res.status);
+    const d=await res.json();
+    conf=`[Interface]
+PrivateKey = ${b64(k.secretKey)}
+Address = ${d.v4}/32, ${d.v6}/128
+DNS = ${$("dns").value}
+MTU = ${$("mtu").value}
+
+[Peer]
+PublicKey = ${d.peer}
+AllowedIPs = 0.0.0.0/0, ::/0
+Endpoint = ${$("ep").value.trim()||"engage.cloudflareclient.com:2408"}
+PersistentKeepalive = 25
+`;
+    await say("done ✔");
+    $("qr").innerHTML="";new QRCode($("qr"),{text:conf,width:220,height:220,correctLevel:QRCode.CorrectLevel.L});
+    $("txt").textContent=conf;$("txt").hidden=true;
+    URL.revokeObjectURL($("dl").href);
+    $("dl").href=URL.createObjectURL(new Blob([conf],{type:"application/octet-stream"}));
+    $("dl").download=`ApexWG-${r}-${$("gb").value}GB-${$("days").value}D.conf`;$("result").hidden=false;
+  }catch(e){await say("ساخت کانفیگ ناموفق بود: "+e.message)}
+  $("go").disabled=false;
+};
+$("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(conf);$("copy").textContent="کپی شد ✔"}catch{$("txt").hidden=false;$("copy").textContent="دستی کپی کن"}
+  setTimeout(()=>$("copy").textContent="کپی کانفیگ",1800);
+};
+$("show").onclick=()=>$("txt").hidden=!$("txt").hidden;
+</script>
+</body>
+</html>
